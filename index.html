@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday रखुमाई! 🌸</title>
+    <style>
+        /* Warm, romantic aesthetic background with texture */
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle, #fff0f5, #ffe4e1, #ffb6c1);
+            font-family: 'Poppins', 'Arial', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Subtle overlay texture */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(rgba(255,255,255,0.4) 1px, transparent 0);
+            background-size: 24px 24px;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        /* Initial Morning Wake-Up Screen */
+        #wake-up-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffb6c1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 1s ease;
+        }
+
+        .wake-btn {
+            padding: 15px 40px;
+            font-size: 22px;
+            background: #ffffff;
+            color: #d14770;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+            transition: transform 0.2s;
+        }
+
+        .wake-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Main Birthday Card Container */
+        .card-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(209, 71, 112, 0.2);
+            text-align: center;
+            max-width: 450px;
+            width: 90%;
+            border: 3px solid #ffb6c1;
+            transform: scale(0);
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 10;
+        }
+
+        h1 {
+            color: #d14770;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* Cute Panda Animation using CSS shapes */
+        .panda-box {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+        }
+
+        .panda-face {
+            width: 120px;
+            height: 100px;
+            background: #ffffff;
+            border-radius: 50% 50% 45% 45%;
+            position: absolute;
+            bottom: 10px;
+            left: 15px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+            border: 2px solid #edeff2;
+            animation: nod 3s ease-in-out infinite alternate;
+        }
+
+        .panda-ear-l, .panda-ear-r {
+            width: 38px;
+            height: 38px;
+            background: #2f3640;
+            border-radius: 50%;
+            position: absolute;
+            top: 2px;
+        }
+        .panda-ear-l { left: 10px; }
+        .panda-ear-r { right: 10px; }
+
+        .panda-eye-l, .panda-eye-r {
+            width: 32px;
+            height: 38px;
+            background: #2f3640;
+            border-radius: 50%;
+            position: absolute;
+            top: 25px;
+        }
+        .panda-eye-l { left: 22px; transform: rotate(15deg); }
+        .panda-eye-r { right: 22px; transform: rotate(-15deg); }
+
+        .panda-eye-l::after, .panda-eye-r::after {
+            content: "";
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+        }
+        .panda-eye-l::after { left: 14px; }
+        .panda-eye-r::after { left: 8px; }
+
+        .panda-blush-l, .panda-blush-r {
+            width: 18px;
+            height: 10px;
+            background: #ff7675;
+            border-radius: 50%;
+            position: absolute;
+            top: 60px;
+            opacity: 0.6;
+        }
+        .panda-blush-l { left: 18px; }
+        .panda-blush-r { right: 18px; }
+
+        .panda-nose {
+            width: 14px;
+            height: 10px;
+            background: #2f3640;
+            border-radius: 50% 50% 40% 40%;
+            position: absolute;
+            top: 62px;
+            left: 53px;
+        }
+
+        /* Message & Shayari Styling */
+        .message-box {
+            color: #4a4a4a;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        .shayari {
+            font-style: italic;
+            color: #b33939;
+            background: #fff5f5;
+            padding: 15px;
+            border-radius: 15px;
+            border-left: 4px solid #d14770;
+            margin: 15px 0;
+            font-size: 1.05rem;
+        }
+
+        .emojis {
+            font-size: 2rem;
+            margin-top: 15px;
+            letter-spacing: 8px;
+            animation: bounce 2s infinite;
+        }
+
+        /* Falling Decorations (Confetti/Flowers) */
+        .decor {
+            position: absolute;
+            top: -20px;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+
+        /* Keyframe Animations */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+            50% { transform: scale(1.05); box-shadow: 0 15px 25px rgba(209, 71, 112, 0.3); }
+            100% { transform: scale(1); box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        }
+
+        @keyframes nod {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(6px) rotate(2deg); }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(105vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Wake Up Screen Overlay -->
+    <div id="wake-up-screen">
+        <h2 style="color: white; margin-bottom: 20px; font-size: 1.8rem; text-align: center; padding: 0 20px;">
+            Good Morning! ☀️<br>Someone has left a special morning message for you...
+        </h2>
+        <button class="wake-btn" onclick="revealSurprise()">Wake up & Open 🌸</button>
+    </div>
+
+    <!-- Main Surprise Content -->
+    <div class="card-container" id="main-card">
+        <h1>वाढदिवसाच्या हार्दिक शुभेच्छा!</h1>
+        <h2 style="color: #ff5252; margin: 5px 0 15px 0;">रखुमाई ✨</h2>
+        
+        <!-- Animated Panda -->
+        <div class="panda-box">
+            <div class="panda-ear-l"></div>
+            <div class="panda-ear-r"></div>
+            <div class="panda-face">
+                <div class="panda-eye-l"></div>
+                <div class="panda-eye-r"></div>
+                <div class="panda-blush-l"></div>
+                <div class="panda-blush-r"></div>
+                <div class="panda-nose"></div>
+            </div>
+        </div>
+
+        <div class="message-box">
+            <!-- Custom Shayari -->
+            <div class="shayari">
+                "चेहऱ्यावर तुझ्या आनंद नेहमी असू दे,<br>
+                प्रत्येक क्षण तुझा सुखाचा सुटू दे,<br>
+                या खास दिवशी एवढीच प्रार्थना देवाकडे,<br>
+                तुझ्या आयुष्यात यशाचा सूर्य रोज उगवू दे!"
+            </div>
+            
+            <p style="font-weight: bold; color: #555;">
+                Wishing you the most magical and happiest morning ever. May your beautiful smile never fade away!
+            </p>
+            
+            <!-- Special Requested Emojis -->
+            <div class="emojis">🧿🌸💟</div>
+        </div>
+    </div>
+
+    <script>
+        function revealSurprise() {
+            // Hide wake up overlay smoothly
+            const overlay = document.getElementById('wake-up-screen');
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 1000);
+
+            // Pop up the birthday card
+            const card = document.getElementById('main-card');
+            card.style.transform = 'scale(1)';
+
+            // Start dropping birthday decorations
+            setInterval(createDecoration, 150);
+        }
+
+        function createDecoration() {
+            const items = ['🌸', '✨', '🎈', '🎉', '💖', '💟'];
+            const decor = document.createElement('div');
+            decor.classList.add('decor');
+            
+            // Randomly choose an item and properties
+            decor.innerText = items[Math.floor(Math.random() * items.length)];
+            decor.style.left = Math.random() * 100 + 'vw';
+            decor.style.fontSize = Math.random() * 20 + 15 + 'px';
+            decor.style.animationDuration = Math.random() * 3 + 2 + 's';
+            decor.style.opacity = Math.random() * 0.7 + 0.3;
+
+            document.body.appendChild(decor);
+
+            // Remove elements after they finish falling to prevent memory lag
+            setTimeout(() => {
+                decor.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
